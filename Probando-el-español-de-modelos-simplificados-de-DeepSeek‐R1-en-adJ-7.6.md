@@ -13,6 +13,10 @@ Lo que hicimos fue:
 
 
 
-| Modelo | Mínima configuración donde lo vimos | Memoria que usa | Dominio del español | Precisión en la historia del español |
-|---|---|---|---|---|
-| bartowski/DeepSeek-R1-Distill-Llama-8B-Q6_K.gguf | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | Bien | Regular |
+| Modelo | Tamaño del modelo | Mínima configuración donde lo vimos | Memoria que usa | Dominio del español | Precisión en la historia del español |
+|---|---|---|---|---|---|
+| bartowski/DeepSeek-R1-Distill-Llama-8B-Q6_K.gguf | 6.6G | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 8.5GB | Bien | Regular |
+| bartowski/DeepSeek-R1-Distill-Llama-8B-f16.gguf | 16.1G | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 8.5GB | Bien | Regular |
+| bartowski/DeepSeek-R1-Distill-Qwen-7B-f32.gguf | 30.4G | Bloqueó al anterior  |  |  |  |
+
+

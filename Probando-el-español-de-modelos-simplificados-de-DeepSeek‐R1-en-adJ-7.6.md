@@ -13,8 +13,8 @@ Lo que hicimos fue:
 
 
 
-| Modelo .gguf | Tamaño del modelo | Mínima configuración donde lo vimos | Memoria que usa | Velocidad | Dominio del español | Precisión en la historia del español |
-|---|---|---|---|---|---|
+| Modelo .gguf | Tamaño del modelo | Mínima configuración | Memoria que usa | Velocidad | Dominio del español | Precisión en la historia |
+|---|---|---|---|---|---|---|
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K | 752MB | Intel . 16GB en RAM | | | Mal | Muy mal |
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K_L | 807MB | Intel . 16GB en RAM | | | Mal | Muy mal |
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | Intel . 16GB en RAM | | | Pobre | Muy mal |

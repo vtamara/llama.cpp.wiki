@@ -15,4 +15,4 @@ Lo que hicimos fue:
 
 | Modelo | Mínima configuración donde lo vimos | Memoria que usa | Dominio del español | Precisión en la historia del español |
 |---|---|---|---|---|
-| 
+| bartowski/DeepSeek-R1-Distill-Llama-8B-Q6_K.gguf | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | Bien | Regular |

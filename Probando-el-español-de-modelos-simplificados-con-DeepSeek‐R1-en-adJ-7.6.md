@@ -6,11 +6,17 @@ Varios eventos recientes han permitido realizar este ejercicio en adJ 7.6:
 Retroportamos el porte de llama.cpp a adJ 7.6 y notamos que opera correctamente, tuvimos un problema compilando en una máquina con amdgpu, pero usando el paquete compilado en otra puedo correrse bien.
 
 
-Lo que hicimos fue:
-1. Darle un nombre
+Tras instalar el paquete llama.cpp lo que hicimos fue descargar diversos modelos de huggingface en formato GGUF (que es el soportado por llama.cpp aunque el paquete incluye herramientas para convertir de otros formatos a GGUF) e iniciar cada uno con:
+
+```sh
+doas llama-server --host 192.168.1.47 --model bartowski/DeepSeek-R1-Distill-Llama-8B-F16.gguf
+```
+Cambiando 192.168.1.47 por la IP del computador y `bartowski/DeepSeek-R1-Distill-Llama-8B-F16.gguf` por el modelo que probamos.
+Después abrimos la interfaz web que queda en http://192.168.1.47/ la cual configuramos para presentar la velocidad e iniciamos una conversación así:
+
+1. Darle un nombre para facilitarme referenciar
 2. Preguntar "¿Hablas español?"
 3. Preguntar "¿Qué conoces de la historia del español?"
-
 
 
 | Modelo .gguf | Tamaño del modelo | Mínima configuración | Memoria que usa | Velocidad | Dominio del español | Precisión en la historia |

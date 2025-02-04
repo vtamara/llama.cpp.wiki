@@ -5,3 +5,14 @@ Varios eventos recientes han permitido realizar este ejercicio en adJ 7.6:
 
 Retroportamos el porte de llama.cpp a adJ 7.6 y notamos que opera correctamente, tuvimos un problema compilando en una máquina con amdgpu, pero usando el paquete compilado en otra puedo correrse bien.
 
+
+Lo que hicimos fue:
+1. Darle un nombre
+2. Preguntar "¿Hablas español?"
+3. Preguntar "¿Qué conoces de la historia del español?"
+
+
+
+| Modelo | Mínima configuración donde lo vimos | Memoria que usa | Dominio del español | Precisión en la historia del español |
+|---|---|---|---|---|
+| 

@@ -58,6 +58,15 @@ Escala: Muy Mal, Mal, Regular, Bien, Muy Bien, Excelente
 | deepseek-ai/DeepSeek-V3 | >1TB | Granja con NVIDIA H800 y más de 1T en RAM usable gratuitamente  desde https://chat.deepseek.com/  | >1T | >20 | Excelente | Excelente |
 
 
+Otra comparación con el modelo bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 en 3 computadores:
+
+
+| Computador | RAM usada | Velocidad |
+|---|---|---|
+| Renoir@R5 | 8G |  |
+| Cezane@R5 | 8G |  |
+| Cezane@R7 | 8G | 4.5 |
+
 
 # Respuestas:
 

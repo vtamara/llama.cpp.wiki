@@ -1,7 +1,7 @@
 Varios eventos recientes han permitido realizar este ejercicio en adJ 7.6:
 
 * La publicación de DeepSeek-V3 en Enero de 2025 como módelo de fuentes abiertas con posibilidad de presentar su línea de "pensamiento" con DeepSeek-R1. Así como la simplificación de esos modelos y la conbinación de Deepseek-R1 con otros modelos por parte de varios usuarios de https://huggingface.co/
-* El porte de la herramienta `llama.cpp` a OpenBSD-current (que será 7.7) en Enero de 2025, con posibilidad de operar sólo con CPU o con GPU de tarjetas graficadoras que usen por ejemplo `amdgpu` o `inteldrm`.  Este porte depende del porte màs o menos reciente `vulkan-loader`.
+* El porte de la herramienta `llama.cpp` a OpenBSD-current (que será 7.7) en Enero de 2025, con posibilidad de operar sólo con CPU o con GPU de tarjetas graficadoras que usen por ejemplo `amdgpu` o `inteldrm`.  Este porte depende del porte más o menos reciente `vulkan-loader`.
 
 Retroportamos el porte de llama.cpp a adJ 7.6 y notamos que opera correctamente, tuvimos un problema compilando en una máquina con amdgpu, pero usando el paquete compilado en otra puedo correrse bien.
 

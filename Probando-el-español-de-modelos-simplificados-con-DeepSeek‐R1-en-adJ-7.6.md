@@ -32,7 +32,7 @@ Después abrimos la interfaz web que queda en http://192.168.1.47/ la cual confi
 | bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 | 8GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Aceptable | Aceptable |
 | bartowski/DeepSeek-R1-Distill-Qwen-7B-f32 | 30.4GB | Bloqueó al anterior | |  |  |  |
 | unsloth/DeepSeek-R1-Distill-Llama-8B-Q6_K | 6.6GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 8.5GB | | Bien | Aceptable |
-| unsloth/DeepSeek-R1-Distill-Llama-8B-Q8_0 | 8.54GB |AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 30GB | 4.2t/s | Muy bien | Bien |  
+| unsloth/DeepSeek-R1-Distill-Llama-8B-Q8_0 | 8.54GB |AMD Ryzen 5 4600G 3700Mhz "ATI Renoir", 14GB en RAM | 9.7GB | 4.1t/s | Muy bien | Bien |  
 | unsloth/DeepSeek-R1-Distill-Llama-8B-f16 | 16.1GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 23GB | 2.3t/s | Muy Bien | Muy Bien |
 | deepseek-ai/DeepSeek-V3 | >1TB | Granja con NVIDIA H800 y más de 1T en RAM usable gratuitamente  desde https://chat.deepseek.com/  | ? | rapidisimo | Excelente | Excelente |
 
@@ -89,17 +89,15 @@ Después abrimos la interfaz web que queda en http://192.168.1.47/ la cual confi
 ## unsloth/DeepSeek-R1-Distill-Llama-8B-Q8_0  con temperatura 0
 
 ¿Hablas español?
-> ¡Claro que sí! Hablo español. ¿En qué puedo ayudarte?
+> ¡Sí, hablo español! ¿En qué puedo ayudarte? 😊
 
 ¿Qué conoces de la historia del español?
-> ¡Sé que la historia del español es muy interesante y variada! El español es una lengua que tiene su origen en la península ibérica y que, a lo largo de los siglos, ha experimentado cambios y evoluciones que la han convertido en una lengua internacional.
+> Sé que conozco mucho sobre la historia del español! El español es una lengua que pertenece a la familia indo-europea, y tiene su origen en el latín, aunque también ha recibido influencias de otras lenguas, como el árabe durante el período islámico en la península ibérica.
 
-La lengua española surgió como evolución del latín, que fue hablada en la península ibérica durante la época romana. Durante el Medioevo, el español evolucionó y se influenció también con las lenguas árabes, especialmente después del período conocido como la Edad de las Grandes Invasiones, cuando los árabes conquistaron la península ibérica.
+El español moderno se desarrolló a lo largo de los siglos, y haido cambios significativos a lo largo de la historia. Por ejemplo, durante el período medieval, el español medieval fue influenciado por el latín y también por el árabe, especialmente en las regiones que fueron conquistadas por los musulmanes.
 
-En el siglo XIII, Alfonso X de León y Castilla promovió la creación del "Alfabeto castellano", que fue un intento de unificar las normas gramaticales del español. Posteriormente, durante el siglo XV, con la unificación de los reinos de España bajo la Corona de Castilla y Aragón, el español se consolidó como lengua oficial del Imperio español, extendiéndose por América del Norte, Central y Sud, y las Islas Filipinas.
+Además, el español se expandió como lengua internacional gracias a la conquista de América por parte de los españoles, lo que llevó a su uso en territorios que hoy son países hispanos. El virreinato de América y la colonización española tuvieron un impacto significativo en el desarrollo de la lengua.
 
-El español también tuvo una gran influencia en otras lenguas y culturas, y ha contribuido a la formación de muchas de las lenguas modernas de América y de otros países. Además, el español ha sido la lengua literaria de algunos de los más grandes escritores de la historia, como Cervantes, Quevedo, Garcilaso de la Vega y Miguel de Cervantes.
+También es importante mencionar que el español fue declarado lengua oficial de several países en América del Sur, Central y Norte, así como en España y otros territorios.
 
-Durante el siglo XVI y XVII, el español alcanzó su apogeo en lo que se conoce como la Edad de Oro de la lengua española, con un gran desarrollo de la literatura, la filosofía y las ciencias.
-
-¿Te gustaría saber más sobre algún aspecto específico de la historia del español?
+Si tienes una pregunta específica sobre la historia del español, estoy aquí para ayudarte!

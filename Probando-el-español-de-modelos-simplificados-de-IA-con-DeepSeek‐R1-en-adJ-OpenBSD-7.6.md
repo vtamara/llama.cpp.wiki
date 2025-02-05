@@ -42,18 +42,20 @@ Escala: Muy Mal, Mal, Regular, Bien, Muy Bien, Excelente
 | Modelo .gguf | Tamaño del modelo | Mínima configuración | Memoria que usa | Velocidad (t/s) | Dominio del español | Precisión en la historia |
 |---|---|---|---|---|---|---|
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K | 752MB | I620@I5 | 1.4G | 20 | Muy mal | Muy mal |
-| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K_L | 807MB | I620@I5 | 2.5G | 5.9 | Mal | Muy mal |
-| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | I620@I5 | 3G | 13.3 | Mal | Muy mal |
-| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M | 1.1GB | I620@I5 | 4G | 10.7 | Regular | Mal |
+| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K_L | 807MB | I620@I5 | 2.5G | 19 | Mal | Muy mal |
+| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | I620@I5 | 3G | 19 | Mal | Muy mal |
+| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M | 1.1GB | I620@I5 | 4G | 20 | Regular | Mal |
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q5_K_M | 1.3GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Regular | Mal |
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q8_0 | 1.9GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Regular | Regular |
-| bartowski/DeepSeek-R1-Distill-Qwen-7B-Q2_K | 3GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Regular | Regular |
-| bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 | 8GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Regular | Regular |
-| bartowski/DeepSeek-R1-Distill-Qwen-7B-f32 | 30.4GB | Bloqueó al anterior | |  |  |  |
-| unsloth/DeepSeek-R1-Distill-Llama-8B-Q6_K | 6.6GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 8.5GB | | Bien | Aceptable |
-| unsloth/DeepSeek-R1-Distill-Llama-8B-Q8_0 | 8.54GB |AMD Ryzen 5 4600G 3700Mhz "ATI Renoir", 14GB en RAM | 9.7GB | 4.1t/s | Bien | Bien |  
-| unsloth/DeepSeek-R1-Distill-Llama-8B-f16 | 16.1GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 23GB | 2.3 | Muy Bien | Muy Bien |
-| unsloth/DeepSeek-R1-Distill-Llama-70B-Q2_K | 26.3GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 55GB | 1.3 | Muy Bien | Muy Bien |
+| bartowski/DeepSeek-R1-Distill-Qwen-1.5B-f16 | 3.5GB | Renoir@R5 | 4G | 11.7 | Regular | Regular |
+| bartowski/DeepSeek-R1-Distill-Qwen-7B-Q2_K | 3GB | Renoir@R5 | 4G | 11.1 | Regular | Regular |
+| bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 | 8GB | Renoir@R5 | 8G | 4.8 | Bien | Regular |
+| bartowski/DeepSeek-R1-Distill-Qwen-7B-f16 | 11GB |  Cezane@R5 | 14G | 2  | Bien | Regular |
+| bartowski/DeepSeek-R1-Distill-Qwen-7B-f32 | 30.4GB | Bloqueó a Cezane@R7  | |  |  |  |
+| bartwoski/DeepSeek-R1-Distill-Llama-8B-Q6_K | 6.6GB | Cezane@R7 | 8.5GB | | Bien | Aceptable |
+| bartwoski/DeepSeek-R1-Distill-Llama-8B-Q8_0 | 8.54GB |Cezane@R7 | 9.7GB | 4.1t/s | Bien | Bien |  
+| bartwoski/DeepSeek-R1-Distill-Llama-8B-F16 | 16.1GB | Cezane@R7 | 23GB | 2.3 | Muy Bien | Muy Bien |
+| unsloth/DeepSeek-R1-Distill-Llama-70B-Q2_K | 26.3GB | Cezane@R7 | 55GB | 1.3 | Muy Bien | Muy Bien |
 | deepseek-ai/DeepSeek-V3 | >1TB | Granja con NVIDIA H800 y más de 1T en RAM usable gratuitamente  desde https://chat.deepseek.com/  | >1T | >20 | Excelente | Excelente |
 
 

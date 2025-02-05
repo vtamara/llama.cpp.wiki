@@ -9,7 +9,7 @@ Aunque en 2024 parecía impensable correr o entrenar esos modelos modernos sobre
 
 # 2. Pruebas realizadas
 
-Retroportamos el porte de `llama.cpp` (ver <https://marc.info/?l=openbsd-ports&m=173851814111713&w=2>) a adJ 7.6 compilándolo con  vulkan (también pudimos compilarlo sin vulkan pero su desempeño con las CPUs que tuvimos a mano no permitió usar ni el  modelo más  pequeño). Lo probamos en diversos computadores con GPU corriendo adJ 7.6:
+Retroportamos el porte de `llama.cpp` (ver <https://marc.info/?l=openbsd-ports&m=173851814111713&w=2>) a adJ 7.6  y en diveros computadores lo compilamos con  vulkan (también pudimos compilarlo sin vulkan pero su desempeño con las CPUs que tuvimos a mano no permitió usar ni el  modelo más  pequeño):
 
 | Designación | CPU | RAM |  Compilación y ejecución de llama-cli | GPU según dmesg |
 |---|---|---|---|---|
@@ -18,9 +18,7 @@ Retroportamos el porte de `llama.cpp` (ver <https://marc.info/?l=openbsd-ports&m
 | Cezanne@R5 | AMD Ryzen 5 4600G @3700Mhz | 25G | Bien con amdgpu, ejecución requiere doas | amdgpu0 "ATI Cezanne" rev 0xc9 |
 | Cezanne@R7 | AMD Ryzen 7 5700G @3800 Mhz | 64G | Falla compilación con `cmake[16002]: pinsyscalls addr b3056cff749 code 253, pinoff 0xffffffff (pin 330 b30637d8000-b30637e6670 e670) (libcpin 0 0-0 0) error 78`, instalando paquete compilado opera bien con doas | amdgpu0 "ATI Cezanne" rev 0xc8 |
 
-Tuvimos un problema compilando en una máquina con `amdgpu`, pero usando el paquete compilado en otra puedo correrse bien.
-
-Después descargamos diversos modelos de huggingface.co en formato GGUF (que es el soportado por `llama.cpp` aunque el paquete incluye herramientas para convertir de otros formatos a GGUF) e iniciamos cada uno con:
+Descargamos diversos modelos de huggingface.co en formato GGUF (que es el soportado por `llama.cpp` aunque el paquete incluye herramientas para convertir de otros formatos a GGUF) e iniciamos cada uno con:
 
 ```sh
 doas llama-server --host 192.168.1.47 --model bartowski/DeepSeek-R1-Distill-Llama-8B-F16.gguf
@@ -58,7 +56,7 @@ Escala: Muy Mal, Mal, Regular, Bien, Muy Bien, Excelente
 | deepseek-ai/DeepSeek-V3 | >1TB | Granja con NVIDIA H800 y más de 1T en RAM usable gratuitamente  desde https://chat.deepseek.com/  | >1T | >20 | Excelente | Excelente |
 
 
-Otra comparación con el modelo bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 en 3 computadores así como diferencias entre las GPUs según https://www.techpowerup.com/gpu-specs/amd-cezanne.g994 y https://www.techpowerup.com/gpu-specs/amd-renoir.g1058:
+Otra comparación con el modelo bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 en 3 computadores así como diferencias entre sus GPUs según https://www.techpowerup.com/gpu-specs/amd-cezanne.g994 y https://www.techpowerup.com/gpu-specs/amd-renoir.g1058:
 
 
 | Computador | RAM usada | Velocidad | Texture Mapping Units (TMU) | Render Outputs Units (ROP) | Die Size mm2 | Max. TDP |
@@ -67,7 +65,7 @@ Otra comparación con el modelo bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 en 3 
 | Cezanne@R5 | 8G | 4.4 | 32 | 8 | 180 | 45W |
 | Cezanne@R7 | 8G | 4.5 | 32 | 8 | 180 | 45W |
 
-Muestra que al usar GPUs la velocidad depende de esta y no de la CPU.  Así que para mejorar la velocidad de ejecución y posibilitar el uso de español con estos modelos pequeños se necesita en este orden de prioridad: (1) >= 64G RAM, (2) GPU mejor que las usadas (3) CPU Ryzen 5 basta.
+Muestra que al usar GPUs la velocidad depende de esta y no de la CPU.  Así que para mejorar la velocidad de ejecución y posibilitar el uso de español con estos modelos pequeños se necesita en este orden de prioridad: (1) >= 64G RAM, (2) GPU mejor que las usadas (3) CPU >= Ryzen 5
 
 
 # Respuestas:

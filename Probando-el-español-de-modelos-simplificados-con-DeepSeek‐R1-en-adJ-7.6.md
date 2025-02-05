@@ -12,9 +12,9 @@ Tras instalar el paquete llama.cpp lo que hicimos fue descargar diversos modelos
 doas llama-server --host 192.168.1.47 --model bartowski/DeepSeek-R1-Distill-Llama-8B-F16.gguf
 ```
 Cambiando 192.168.1.47 por la IP del computador y `bartowski/DeepSeek-R1-Distill-Llama-8B-F16.gguf` por el modelo que probamos.
-Después abrimos la interfaz web que queda en http://192.168.1.47/ la cual configuramos para presentar la velocidad e iniciamos una conversación así:
+Después abrimos la interfaz web que queda en http://192.168.1.47/ la cual configuramos para presentar la velocidad y temperatura en 0.4 para que no alucine tanto e iniciamos una conversación así:
 
-1. Darle un nombre para facilitarme referenciar
+1. Darle un nombre para referenciar el modelo con 'Te llamarás "n-L-8B-Q8_0"' y detener línea de pensamiento porque suele confundir a modelos pequeños
 2. Preguntar "¿Hablas español?"
 3. Preguntar "¿Qué conoces de la historia del español?"
 
@@ -38,9 +38,9 @@ Después abrimos la interfaz web que queda en http://192.168.1.47/ la cual confi
 
 
 
-Ejemplo de las respuestas:
+# Ejemplo de las respuestas:
 
-deepseek-ai/DeepSeek-V3:
+## deepseek-ai/DeepSeek-V3:
 
 ¿Hablas español?
 > ¡Sí, hablo español! 🌟 ¿Prefieres que continuemos la conversación en español? Estoy aquí para ayudarte en lo que necesites. ¿En qué puedo asistirte hoy? 😊
@@ -86,3 +86,4 @@ deepseek-ai/DeepSeek-V3:
 
 ¿Te interesa algún periodo o aspecto en particular? 😊🌍
 
+## 

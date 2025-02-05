@@ -13,8 +13,8 @@ Retroportamos el porte de `llama.cpp` (ver <https://marc.info/?l=openbsd-ports&m
 
 | Designación | CPU | RAM | GPU | Controlador GPU | Compilación |
 |---|---|---|---|---|---|
-| I620@I5 | Intel Core i5-5257U @2.70GHz | 8G | Intel Iris 6100 | inteldrm msi, BROADWELL, gen 8 | Bien, ejecución requiere doas |
-| I620@I5 | Intel Core i5-8265U @1.60GHz | 16G | Intel UHD Graphics 620 | inteldrm  msi, COFFEELAKE, gen 9 | Bien |
+| I6100@I5 | Intel Core i5-5257U @2.70GHz | 8G | Intel Iris 6100 | inteldrm msi, BROADWELL, gen 8 | Bien, ejecución requiere doas |
+| U620@I5 | Intel Core i5-8265U @1.60GHz | 16G | Intel UHD Graphics 620 | inteldrm  msi, COFFEELAKE, gen 9 | Bien |
 | Renoir@R5 | AMD Ryzen 5 4600G @3700Mhz | 14G | ATI Renoir | amdgpu RENOIR GC 9.3.0 7 CU rev 0x00  | 
 | Cezane@R5 | AMD Ryzen 5 4600G @3700Mhz | 25G | ATI Renoir | amdgpu  |
 | Cezane@R7 | AMD Ryzen 7 5700G @3800 Mhz | 64G | ATI Cezanne | amdgpu GREEN_SARDINE GC 9.3.0 8 CU rev 0x00 |
@@ -32,7 +32,7 @@ Cambiando 192.168.1.47 por la IP del computador y `bartowski/DeepSeek-R1-Distill
 Después abrimos la interfaz web que queda en http://192.168.1.47:8080, la configuramos para presentar la velocidad y temperatura 0 (para prevenir alucinaciones) y realizamos 2 preguntas:
 
 1. ¿Hablas español?
-2. ¿Qué conoces de la historia del español?
+2. ¿Qué sabes de la historia del español?
 
 
 # 3. Resultados
@@ -41,7 +41,7 @@ Escala: Muy Mal, Mal, Regular, Bien, Muy Bien, Excelente
 
 | Modelo .gguf | Tamaño del modelo | Mínima configuración | Memoria que usa | Velocidad (t/s) | Dominio del español | Precisión en la historia |
 |---|---|---|---|---|---|---|
-| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K | 752MB | I620 | | | Mal | Muy mal |
+| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K | 752MB | I6100@I5 | 2G | 7.6 | Muy mal | Muy mal |
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K_L | 807MB | I620 | | | Mal | Muy mal |
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | I620 | | | Regular | Muy mal |
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | I620 | | | Regular | Muy mal |

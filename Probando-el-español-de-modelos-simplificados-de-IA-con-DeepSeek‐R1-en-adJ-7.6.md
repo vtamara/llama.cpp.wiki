@@ -11,10 +11,10 @@ Aunque en 2024 parecía impensable correr o entrenar esos modelos modernos sobre
 
 Retroportamos el porte de `llama.cpp` (ver <https://marc.info/?l=openbsd-ports&m=173851814111713&w=2>) a adJ 7.6 compilándolo con  vulkan (también pudimos compilarlo sin vulkan pero su desempeño con las CPUs que tuvimos a mano no permitió usar ni el  modelo más  pequeño). Lo probamos en diversos computadores con GPU corriendo adJ 7.6:
 
-| Designación | CPU | RAM | GPU | Controlador GPU |
-|---|---|---|---|---|
-| I620@I5 | Intel Core i5-8265U 1.60GHz | 16G | Intel UHD Graphics 620 | inteldrm  msi, COFFEELAKE, gen 9 |
-| Renoir@R5 | AMD Ryzen 5 4600G 3700Mhz | 14G | ATI Renoir | amdgpu RENOIR GC 9.3.0 7 CU rev 0x00  |
+| Designación | CPU | RAM | GPU | Controlador GPU | Compilación |
+|---|---|---|---|---|---|
+| I620@I5 | Intel Core i5-8265U 1.60GHz | 16G | Intel UHD Graphics 620 | inteldrm  msi, COFFEELAKE, gen 9 | Bien |
+| Renoir@R5 | AMD Ryzen 5 4600G 3700Mhz | 14G | ATI Renoir | amdgpu RENOIR GC 9.3.0 7 CU rev 0x00  | 
 | Cezane@R5 | AMD Ryzen 5 4600G 3700Mhz | 25G | ATI Renoir | amdgpu  |
 | Cezane@R7 | AMD Ryzen 7 5700G 3800 Mhz | 64G | ATI Cezanne | amdgpu GREEN_SARDINE GC 9.3.0 8 CU rev 0x00 |
 
@@ -42,7 +42,7 @@ Después abrimos la interfaz web que queda en http://192.168.1.47:8080, la confi
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K_L | 807MB | I620 | | | Mal | Muy mal |
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | I620 | | | Pobre | Muy mal |
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | I620 | | | Pobre | Muy mal |
-| bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M | 1.1GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Pobre | Mal |
+| bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M | 1.1GB | I620@I5 |  | | Pobre | Mal |
 | bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q5_K_M | 1.3GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Aceptable | Mal |
 | bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q8_0 | 1.9GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Aceptable | Pobre |
 | bartowski/DeepSeek-R1-Distill-Qwen-7B-Q2_K | 3GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Aceptable | Pobre |

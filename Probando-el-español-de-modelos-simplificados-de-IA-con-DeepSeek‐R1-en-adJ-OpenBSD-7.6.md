@@ -12,12 +12,12 @@ Aunque en 2024 parecía impensable correr o entrenar esos modelos modernos sobre
 Retroportamos el porte de `llama.cpp` (ver <https://marc.info/?l=openbsd-ports&m=173851814111713&w=2>) a adJ 7.6 compilándolo con  vulkan (también pudimos compilarlo sin vulkan pero su desempeño con las CPUs que tuvimos a mano no permitió usar ni el  modelo más  pequeño). Lo probamos en diversos computadores con GPU corriendo adJ 7.6:
 
 | Designación | CPU | RAM |  Compilación | GPU reportada por llama-cli |
-|---|---|---|---|---|---|
+|---|---|---|---|---|
 | U620@I5 | Intel Core i5-8265U @1.60GHz | 16G | Bien con amdgpu, ejecución no requiere doas |  Intel(R) UHD Graphics 620 (WHL GT2) |
 | I6100@I5 | Intel Core i5-5257U @2.70GHz | 8G | Bien sin amdgpu, ejecución requiere doas | Intel(R) Iris(R) Graphics 6100 (BDW GT3) | 
 | Renoir@R5 | AMD Ryzen 5 4600G @3700Mhz | 14G | Bien con amdgpu, ejecución no requiere doas |  AMD Radeon Graphics (RADV RENOIR) (radv) | 
-| Cezane@R5 | AMD Ryzen 5 4600G @3700Mhz | 25G | 
-| Cezane@R7 | AMD Ryzen 7 5700G @3800 Mhz | 64G | ATI Cezanne | amdgpu GREEN_SARDINE GC 9.3.0 8 CU rev 0x00 |
+| Cezane@R5 | AMD Ryzen 5 4600G @3700Mhz | 25G | | |
+| Cezane@R7 | AMD Ryzen 7 5700G @3800 Mhz | 64G | | |
 
 Tuvimos un problema compilando en una máquina con `amdgpu`, pero usando el paquete compilado en otra puedo correrse bien.
 

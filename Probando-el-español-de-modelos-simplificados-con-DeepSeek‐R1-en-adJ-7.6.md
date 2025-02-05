@@ -86,20 +86,20 @@ Después abrimos la interfaz web que queda en http://192.168.1.47/ la cual confi
 
 ¿Te interesa algún periodo o aspecto en particular? 😊🌍
 
-## unsloth/DeepSeek-R1-Distill-Llama-8B-Q8_0
+## unsloth/DeepSeek-R1-Distill-Llama-8B-Q8_0  con temperatura 0
 
 ¿Hablas español?
-> ¡Sí, n-L-8B-Q8_0, hablo español! ¿En qué puedo ayudarte?
+> ¡Claro que sí! Hablo español. ¿En qué puedo ayudarte?
 
 ¿Qué conoces de la historia del español?
-> ¡Claro que sí! El español es una de las lenguas más antiguas y ampliamente habladas en el mundo. Procede de la lengua romance, que deriva del latín, y tiene influencias de otros idiomas como el árabe, el griego y el hebreo, especialmente durante la época del dominio islámico en la península ibérica.
+> ¡Sé que la historia del español es muy interesante y variada! El español es una lengua que tiene su origen en la península ibérica y que, a lo largo de los siglos, ha experimentado cambios y evoluciones que la han convertido en una lengua internacional.
 
-El español se desarrolló a lo largo de los siglos,受到多种文化和语言的影响。El latín fue la base principal, pero también incorporó palabras del árabe, del griego y del hebreo, especialmente durante la Edad Media y la Edad de Oro.
+La lengua española surgió como evolución del latín, que fue hablada en la península ibérica durante la época romana. Durante el Medioevo, el español evolucionó y se influenció también con las lenguas árabes, especialmente después del período conocido como la Edad de las Grandes Invasiones, cuando los árabes conquistaron la península ibérica.
 
-Durante la Edad Media, el español se vio influenciado por el latín, el árabe y el gótico, lo que le dio un rico vocabulario y una estructura gramatical única. El cristianismo también tuvo un impacto significativo en la lengua, con la introducción de términos religiosos y literarios.
+En el siglo XIII, Alfonso X de León y Castilla promovió la creación del "Alfabeto castellano", que fue un intento de unificar las normas gramaticales del español. Posteriormente, durante el siglo XV, con la unificación de los reinos de España bajo la Corona de Castilla y Aragón, el español se consolidó como lengua oficial del Imperio español, extendiéndose por América del Norte, Central y Sud, y las Islas Filipinas.
 
-El siglo XVI fue un momento crucial para el español, con la llegada de la Contrarreforma y el renacimiento de la literatura española. Autores como Cervantes, Garcilaso de la Vega y Lope de Vega contribuyeron a consolidar el español como una lengua literaria y cultural de primer orden.
+El español también tuvo una gran influencia en otras lenguas y culturas, y ha contribuido a la formación de muchas de las lenguas modernas de América y de otros países. Además, el español ha sido la lengua literaria de algunos de los más grandes escritores de la historia, como Cervantes, Quevedo, Garcilaso de la Vega y Miguel de Cervantes.
 
-A lo largo del tiempo, el español ha evolucionado para adaptarse a los cambios sociales y culturales, incorporando préstamos y adaptaciones de palabras de otros idiomas, como el inglés y el francés.
+Durante el siglo XVI y XVII, el español alcanzó su apogeo en lo que se conoce como la Edad de Oro de la lengua española, con un gran desarrollo de la literatura, la filosofía y las ciencias.
 
-¿Te interesa saber más sobre algún aspecto específico de la historia del español? 😊
+¿Te gustaría saber más sobre algún aspecto específico de la historia del español?

@@ -62,7 +62,7 @@ Otra comparación con el modelo bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 en 3 
 
 
 | Computador | RAM usada | Velocidad | Texture Mapping Units (TMU) | Render Outputs Units (ROP) | Die Size mm2 | Max. TDP |
-|---|---|---|
+|---|---|---|---|---|---|---|
 | Renoir@R5 | 8G | 4.8 | 32 | 8 | 156 | 15W |
 | Cezanne@R5 | 8G | 4.4 | 32 | 8 | 180 | 45W |
 | Cezanne@R7 | 8G | 4.5 | 32 | 8 | 180 | 45W |

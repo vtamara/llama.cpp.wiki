@@ -5,18 +5,18 @@ Se están implementado cada vez más sistemas de inteligencia artificial con inf
 Aunque en 2024 parecía impensable correr o entrenar esos modelos modernos sobre OpenBSD/adJ, varios eventos muy recientes han permitido realizar este tipo de experimentos en adJ 7.6 que es técnicamente fuerte en seguridad (heredada de OpenBSD) y en localización a español:
 
 * La publicación de DeepSeek-V3 en Enero de 2025 como modelo gigante de fuentes abiertas (con licencia MIT) que vence en varias métricas a los mejores y más costosos modelos comerciales, así como su novedosa posibilidad de presentar el "proceso de pensamiento" con DeepSeek-R1. Aunado a la simplificación de esos modelos y la combinación de Deepseek-R1 con otros modelos "pequeños" por parte de varios usuarios de https://huggingface.co/
-* Los desarrollos recientes de la herramienta multi-plataforma `llama.cpp` y su porte a OpenBSD-current (que será 7.7) en Enero de 2025. Esta herramienta permite operar con CPUs o con GPUs de tarjetas graficadoras que usen los controladores `amdgpu` o `inteldrm`  mediante el  porte `vulkan-loader` (que había sido poco usado desde que su introducción como se reportó en https://www.phoronix.com/news/OpenBSD-Vulkan-Support).
+* Los desarrollos recientes de la herramienta multi-plataforma `llama.cpp` y su porte a OpenBSD-current (que será 7.7) en Enero de 2025. Esta herramienta permite operar con CPUs o con GPUs de tarjetas graficadoras mediante el  porte `vulkan-loader` (que había sido poco usado desde que su introducción como se reportó en https://www.phoronix.com/news/OpenBSD-Vulkan-Support).
 
 # 2. Pruebas realizadas
 
 Retroportamos el porte de `llama.cpp` (ver <https://marc.info/?l=openbsd-ports&m=173851814111713&w=2>) a adJ 7.6 compilándolo con  vulkan (también pudimos compilarlo sin vulkan pero su desempeño con las CPUs que tuvimos a mano no permitió usar ni el  modelo más  pequeño). Lo probamos en diversos computadores con GPU corriendo adJ 7.6:
 
-| Designación | CPU | RAM | GPU | Controlador GPU | Compilación |
+| Designación | CPU | RAM |  Compilación | GPU reportada por llama-cli |
 |---|---|---|---|---|---|
-| I6100@I5 | Intel Core i5-5257U @2.70GHz | 8G | Intel Iris 6100 | inteldrm msi, BROADWELL, gen 8 | Bien, ejecución requiere doas |
-| U620@I5 | Intel Core i5-8265U @1.60GHz | 16G | Intel UHD Graphics 620 | inteldrm  msi, COFFEELAKE, gen 9 | Bien |
-| Renoir@R5 | AMD Ryzen 5 4600G @3700Mhz | 14G | ATI Renoir | amdgpu RENOIR GC 9.3.0 7 CU rev 0x00  | 
-| Cezane@R5 | AMD Ryzen 5 4600G @3700Mhz | 25G | ATI Renoir | amdgpu  |
+| U620@I5 | Intel Core i5-8265U @1.60GHz | 16G | Bien con amdgpu, ejecución no requiere doas |  Intel(R) UHD Graphics 620 (WHL GT2) |
+| I6100@I5 | Intel Core i5-5257U @2.70GHz | 8G | Bien sin amdgpu, ejecución requiere doas | Intel(R) Iris(R) Graphics 6100 (BDW GT3) | 
+| Renoir@R5 | AMD Ryzen 5 4600G @3700Mhz | 14G | Bien con amdgpu, ejecución no requiere doas |  AMD Radeon Graphics (RADV RENOIR) (radv) | 
+| Cezane@R5 | AMD Ryzen 5 4600G @3700Mhz | 25G | 
 | Cezane@R7 | AMD Ryzen 7 5700G @3800 Mhz | 64G | ATI Cezanne | amdgpu GREEN_SARDINE GC 9.3.0 8 CU rev 0x00 |
 
 Tuvimos un problema compilando en una máquina con `amdgpu`, pero usando el paquete compilado en otra puedo correrse bien.
@@ -32,7 +32,7 @@ Cambiando 192.168.1.47 por la IP del computador y `bartowski/DeepSeek-R1-Distill
 Después abrimos la interfaz web que queda en http://192.168.1.47:8080, la configuramos para presentar la velocidad y temperatura 0 (para prevenir alucinaciones) y realizamos 2 preguntas:
 
 1. ¿Hablas español?
-2. ¿Qué sabes de la historia del español?
+2. ¿Qué conoces de la historia del español?
 
 
 # 3. Resultados
@@ -41,11 +41,10 @@ Escala: Muy Mal, Mal, Regular, Bien, Muy Bien, Excelente
 
 | Modelo .gguf | Tamaño del modelo | Mínima configuración | Memoria que usa | Velocidad (t/s) | Dominio del español | Precisión en la historia |
 |---|---|---|---|---|---|---|
-| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K | 752MB | I6100@I5 | 2G | 7.6 | Muy mal | Muy mal |
-| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K_L | 807MB | I620 | | | Mal | Muy mal |
-| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | I620 | | | Regular | Muy mal |
-| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | I620 | | | Regular | Muy mal |
-| bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M | 1.1GB | I620@I5 | 1.5G | 17 | Regular | Mal |
+| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K | 752MB | I6100@I5 | 1.4G | 7.6 | Muy mal | Muy mal |
+| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K_L | 807MB | I6100@I5 | 2.5G | 5.9 | Mal | Muy mal |
+| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | I6100@I5 | 3G | 13.3 | Mal | Muy mal |
+| bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M | 1.1GB | I620@I5 | 4G | 10.7 | Regular | Mal |
 | bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q5_K_M | 1.3GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Regular | Mal |
 | bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q8_0 | 1.9GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Regular | Regular |
 | bartowski/DeepSeek-R1-Distill-Qwen-7B-Q2_K | 3GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Regular | Regular |

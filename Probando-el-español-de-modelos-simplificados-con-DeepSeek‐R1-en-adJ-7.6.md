@@ -32,7 +32,7 @@ Después abrimos la interfaz web que queda en http://192.168.1.47/ la cual confi
 | bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 | 8GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Aceptable | Aceptable |
 | bartowski/DeepSeek-R1-Distill-Qwen-7B-f32 | 30.4GB | Bloqueó al anterior | |  |  |  |
 | unsloth/DeepSeek-R1-Distill-Llama-8B-Q6_K | 6.6GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 8.5GB | | Bien | Aceptable |
-| unsloth/DeepSeek-R1-Distill-Llama-8B-Q8_0 | 8.54GB |AMD Ryzen 5 4600G 3700Mhz "ATI Renoir", 14GB en RAM | 9.7GB | 4.1t/s | Muy bien | Bien |  
+| unsloth/DeepSeek-R1-Distill-Llama-8B-Q8_0 | 8.54GB |AMD Ryzen 5 4600G 3700Mhz "ATI Renoir", 14GB en RAM | 9.7GB | 4.1t/s | Bien | Bien |  
 | unsloth/DeepSeek-R1-Distill-Llama-8B-f16 | 16.1GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 23GB | 2.3t/s | Muy Bien | Muy Bien |
 | deepseek-ai/DeepSeek-V3 | >1TB | Granja con NVIDIA H800 y más de 1T en RAM usable gratuitamente  desde https://chat.deepseek.com/  | ? | rapidisimo | Excelente | Excelente |
 

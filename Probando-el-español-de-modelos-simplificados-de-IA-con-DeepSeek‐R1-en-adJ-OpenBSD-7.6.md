@@ -1,22 +1,24 @@
 # 1. Introducción
 
-Se están implementado cada vez más sistemas de inteligencia artificial con información pública y privada. Para mantener confidencialidad de información privada consideramos necesario que los modelos de IA completen su entranamiento y operen localmente en hardware controlado por quienes protegen la información con altos estándares de seguridad incluyendo el sistema operativo.
+Se están implementado cada vez más sistemas de inteligencia artificial con información pública y privada. Para mantener la confidencialidad de la información privada consideramos necesario que los modelos de IA completen su entrenamiento no operen en las nubes típicas de Estados Unidos, China o Europa sino que operen localmente en hardware propio controlado por quienes protegen la información con altos estándares de seguridad incluyendo el sistema operativo.
 
 Aunque en 2024 parecía impensable correr o entrenar esos modelos modernos sobre OpenBSD/adJ, varios eventos muy recientes han permitido realizar este tipo de experimentos en adJ 7.6 que es técnicamente fuerte en seguridad (heredada de OpenBSD) y en localización a español:
 
-* La publicación de DeepSeek-V3 en Enero de 2025 como modelo gigante (650 billones de parametros) de China y de fuentes abiertas (con licencia MIT) que vence en varias métricas a los mejores y más costosos modelos comerciales, así como su novedosa posibilidad de presentar el "proceso de pensamiento" con DeepSeek-R1. Aunado a esto varios usuarios de https://huggingface.co/ han simplificado esos modelos y han combinado Deepseek-R1 con otros modelos "pequeños." (70 billones de parametros o menos).
-* Los desarrollos recientes de la herramienta multi-plataforma `llama.cpp` y su porte a OpenBSD-current (que será 7.7) en Enero de 2025. Esta herramienta permite operar con CPUs o con GPUs de tarjetas graficadoras mediante el  porte `vulkan-loader` (que había sido poco usado desde que su introducción como se reportó en https://www.phoronix.com/news/OpenBSD-Vulkan-Support).
+* La publicación de DeepSeek-V3 en Enero de 2025 como modelo gigante (650 billones de parametros) de China y de fuentes abiertas (con licencia MIT) que vence en varias métricas a los mejores y más costosos modelos comerciales, así como su novedosa posibilidad de presentar el "proceso de pensamiento" con DeepSeek-R1. Aunado a esto varios usuarios de https://huggingface.co/ han simplificado esos modelos y han combinado Deepseek-R1 con otros modelos "pequeños" (70 billones de parametros o menos).
+* Los desarrollos recientes de la herramienta multi-plataforma `llama.cpp` y su porte a OpenBSD-current en Enero de 2025. Esta herramienta permite operar con CPUs o con GPUs de tarjetas graficadoras mediante el  porte `vulkan-loader` (que había sido poco usado desde su introducción como se reportó en https://www.phoronix.com/news/OpenBSD-Vulkan-Support).
 
 # 2. Pruebas realizadas
 
 Retroportamos el porte de `llama.cpp` (ver <https://marc.info/?l=openbsd-ports&m=173851814111713&w=2>) a adJ 7.6  y en diveros computadores lo compilamos con  vulkan (también pudimos compilarlo sin vulkan pero su desempeño con las CPUs que tuvimos a mano no permitió usar ni el  modelo más  pequeño):
 
-| Designación | CPU | RAM |  Compilación y ejecución de llama-cli | GPU según dmesg |
+| Designación | CPU | RAM |  Compilación y ejecución de `llama-cli` | GPU según dmesg |
 |---|---|---|---|---|
 | U620@I5 | Intel Core i5-8265U @1.60GHz | 16G | Bien con inteldrm, ejecución no requiere doas |  Intel(R) UHD Graphics 620 (WHL GT2) |
 | Renoir@R5 | AMD Ryzen 5 4600G @3700Mhz | 14G | Bien con amdgpu, ejecución no requiere doas |  AMD Radeon Graphics (RADV RENOIR) (radv) | 
 | Cezanne@R5 | AMD Ryzen 5 4600G @3700Mhz | 25G | Bien con amdgpu, ejecución requiere doas | amdgpu0 "ATI Cezanne" rev 0xc9 |
 | Cezanne@R7 | AMD Ryzen 7 5700G @3800 Mhz | 64G | Falla compilación con `cmake[16002]: pinsyscalls addr b3056cff749 code 253, pinoff 0xffffffff (pin 330 b30637d8000-b30637e6670 e670) (libcpin 0 0-0 0) error 78`, instalando paquete compilado opera bien con doas | amdgpu0 "ATI Cezanne" rev 0xc8 |
+
+Anotamos que para probar vulkan en OpenBSD/adJ es útil instalar el paquete `vulkan-tools` y correr `vkcube` con X-Window o `vulkaninfo` desde una terminal.
 
 Descargamos diversos modelos de huggingface.co en formato GGUF (que es el soportado por `llama.cpp` aunque el paquete incluye herramientas para convertir de otros formatos a GGUF) e iniciamos cada uno con:
 
@@ -36,7 +38,7 @@ Después abrimos la interfaz web que queda en http://192.168.1.47:8080, la confi
 
 Escala: Muy Mal, Mal, Regular, Bien, Muy Bien, Excelente
 
-| Modelo .gguf | Tamaño del modelo | Mínima configuración | RAM usada | Velocidad (t/s) | Dominio del español | Precisión en la historia |
+| Modelo .gguf | Tamaño del modelo | Hardware mínimo | RAM usada | Velocidad (t/s) | Dominio del español | Precisión en la historia |
 |---|---|---|---|---|---|---|
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K | 752MB | I620@I5 | 1.4G | 20 | Muy mal | Muy mal |
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K_L | 807MB | I620@I5 | 2.5G | 19 | Mal | Muy mal |
@@ -56,7 +58,7 @@ Escala: Muy Mal, Mal, Regular, Bien, Muy Bien, Excelente
 | deepseek-ai/DeepSeek-V3 | >1TB | Granja con NVIDIA H800 y más de 1T en RAM usable gratuitamente  desde https://chat.deepseek.com/  | >1T | >20 | Excelente | Excelente |
 
 
-Otra comparación con el modelo bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 en 3 computadores así como diferencias entre sus GPUs según https://www.techpowerup.com/gpu-specs/amd-cezanne.g994 y https://www.techpowerup.com/gpu-specs/amd-renoir.g1058:
+A continuación presentamos otra comparación con el modelo bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 en 3 computadores así como diferencias entre sus GPUs según https://www.techpowerup.com/gpu-specs/amd-cezanne.g994 y https://www.techpowerup.com/gpu-specs/amd-renoir.g1058:
 
 
 | Computador | RAM usada | Velocidad | Texture Mapping Units (TMU) | Render Outputs Units (ROP) | Die Size mm2 | Max. TDP |

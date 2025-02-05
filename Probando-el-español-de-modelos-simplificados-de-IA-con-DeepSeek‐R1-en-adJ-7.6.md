@@ -1,28 +1,47 @@
-Varios eventos recientes han permitido realizar este ejercicio en adJ 7.6:
+# 1. Introducción
 
-* La publicación de DeepSeek-V3 en Enero de 2025 como módelo de fuentes abiertas con posibilidad de presentar su línea de "pensamiento" con DeepSeek-R1. Así como la simplificación de esos modelos y la conbinación de Deepseek-R1 con otros modelos por parte de varios usuarios de https://huggingface.co/
-* El porte de la herramienta `llama.cpp` a OpenBSD-current (que será 7.7) en Enero de 2025, con posibilidad de operar sólo con CPU o con GPU de tarjetas graficadoras que usen por ejemplo `amdgpu` o `inteldrm`.  Este porte depende del porte más o menos reciente `vulkan-loader`.
+Se están implementado cada vez más sistemas de inteligencia artificial con información pública y privada. Para mantener confidencialidad de información privada consideramos necesario que los modelos de IA operen localmente en hardware controlado por quienes protegen la información con altos controles de seguridad.
 
-Retroportamos el porte de llama.cpp a adJ 7.6 y notamos que opera correctamente, tuvimos un problema compilando en una máquina con amdgpu, pero usando el paquete compilado en otra puedo correrse bien.
+Aunque en 2024 parecía impensable correr o entrenar esos modelos modernos sobre OpenBSD y adJ, varios eventos muy recientes han permitido realizar este tipo de experimentos en adJ 7.6 que es técnicamente fuerte en seguridad (heredada de OpenBSD) y en localización a español:
 
+* La publicación de DeepSeek-V3 en Enero de 2025 como modelo gigante de fuentes abiertas (con licencia MIT) que vence en varias métricas a los mejores y más costosos modelos comerciales, así como su novedosa posibilidad de presentar el "proceso de pensamiento" con DeepSeek-R1. Aunado a la simplificación de esos modelos y la combinación de Deepseek-R1 con otros modelos "pequeños" por parte de varios usuarios de https://huggingface.co/
+* Los desarrollos recientes de la herramienta multi-plataforma `llama.cpp` y su porte a OpenBSD-current (que será 7.7) en Enero de 2025. Esta herramienta permite operar con CPUs o con GPUs de tarjetas graficadoras que usen los controladores `amdgpu` o `inteldrm`  mediante el  porte `vulkan-loader` (que había sido poco usado desde que su introducción como se reportó en https://www.phoronix.com/news/OpenBSD-Vulkan-Support).
 
-Tras instalar el paquete llama.cpp lo que hicimos fue descargar diversos modelos de huggingface en formato GGUF (que es el soportado por llama.cpp aunque el paquete incluye herramientas para convertir de otros formatos a GGUF) e iniciar cada uno con:
+# 2. Pruebas realizadas
+
+Retroportamos el porte de `llama.cpp` (ver <https://marc.info/?l=openbsd-ports&m=173851814111713&w=2>) a adJ 7.6 compilándolo con  vulkan (también pudimos compilarlo sin vulkan pero su desempeño con las CPUs que tuvimos a mano no permitió usar ni el  modelo más  pequeño). Lo probamos en diversos computadores:
+
+| Designación | CPU | RAM | GPU | Controlador GPU |
+|---|---|---|---|
+| I620@I5 | Intel Core i5-8265U 1.60GHz | 16G | Intel UHD Graphics 620 | inteldrm  msi, COFFEELAKE, gen 9 |
+| Renoir@R5 | AMD Ryzen 5 4600G 3700Mhz | 14G | ATI Renoir | amdgpu RENOIR GC 9.3.0 7 CU rev 0x00  |
+| Cezane@R5 | AMD Ryzen 5 4600G 3700Mhz | 25G | ATI Renoir | amdgpu  |
+| Cezane@R7 | AMD Ryzen 7 5700G 3800 Mhz | 64G | ATI Cezanne | amdgpu GREEN_SARDINE GC 9.3.0 8 CU rev 0x00 |
+
+Tuvimos un problema compilando en una máquina con `amdgpu`, pero usando el paquete compilado en otra puedo correrse bien.
+
+Después descargamos diversos modelos de huggingface.co en formato GGUF (que es el soportado por `llama.cpp` aunque el paquete incluye herramientas para convertir de otros formatos a GGUF) e iniciamos cada uno con:
 
 ```sh
 doas llama-server --host 192.168.1.47 --model bartowski/DeepSeek-R1-Distill-Llama-8B-F16.gguf
 ```
-Cambiando 192.168.1.47 por la IP del computador y `bartowski/DeepSeek-R1-Distill-Llama-8B-F16.gguf` por el modelo que probamos.
-Después abrimos la interfaz web que queda en http://192.168.1.47/ la cual configuramos para presentar la velocidad y temperatura en 0.4 para que no alucine tanto e iniciamos una conversación así:
+
+Cambiando 192.168.1.47 por la IP del computador y `bartowski/DeepSeek-R1-Distill-Llama-8B-F16.gguf` por el modelo a probar.
+
+Después abrimos la interfaz web que queda en http://192.168.1.47:8080, la configuramos para presentar la velocidad y temperatura 0 (para prevenir alucinaciones) y realizamos 2 preguntas:
 
 1. ¿Hablas español?
 2. ¿Qué conoces de la historia del español?
 
+
+# 3. Resutados
+
 | Modelo .gguf | Tamaño del modelo | Mínima configuración | Memoria que usa | Velocidad | Dominio del español | Precisión en la historia |
 |---|---|---|---|---|---|---|
-| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K | 752MB | Intel . 16GB en RAM | | | Mal | Muy mal |
-| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K_L | 807MB | Intel . 16GB en RAM | | | Mal | Muy mal |
-| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | Intel . 16GB en RAM | | | Pobre | Muy mal |
-| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | Intel . 16GB en RAM | | | Pobre | Muy mal |
+| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K | 752MB | I620 | | | Mal | Muy mal |
+| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K_L | 807MB | I620 | | | Mal | Muy mal |
+| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | I620 | | | Pobre | Muy mal |
+| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | I620 | | | Pobre | Muy mal |
 | bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M | 1.1GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Pobre | Mal |
 | bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q5_K_M | 1.3GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Aceptable | Mal |
 | bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q8_0 | 1.9GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Aceptable | Pobre |

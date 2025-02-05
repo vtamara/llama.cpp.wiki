@@ -32,7 +32,7 @@ Después abrimos la interfaz web que queda en http://192.168.1.47/ la cual confi
 | bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 | 8GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Aceptable | Aceptable |
 | bartowski/DeepSeek-R1-Distill-Qwen-7B-f32 | 30.4GB | Bloqueó al anterior | |  |  |  |
 | unsloth/DeepSeek-R1-Distill-Llama-8B-Q6_K | 6.6GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 8.5GB | | Bien | Aceptable |
-| unsloth/DeepSeek-R1-Distill-Llama-8B-Q8_0 | 8.54GB |AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM |  | |  | |  
+| unsloth/DeepSeek-R1-Distill-Llama-8B-Q8_0 | 8.54GB |AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 30GB | 4.2t/s | Muy bien | Bien |  
 | unsloth/DeepSeek-R1-Distill-Llama-8B-f16 | 16.1GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 23GB | 2.3t/s | Muy Bien | Muy Bien |
 | deepseek-ai/DeepSeek-V3 | >1TB | Granja con NVIDIA H800 y más de 1T en RAM usable gratuitamente  desde https://chat.deepseek.com/  | ? | rapidisimo | Excelente | Excelente |
 
@@ -86,4 +86,20 @@ Después abrimos la interfaz web que queda en http://192.168.1.47/ la cual confi
 
 ¿Te interesa algún periodo o aspecto en particular? 😊🌍
 
-## 
+## unsloth/DeepSeek-R1-Distill-Llama-8B-Q8_0
+
+¿Hablas español?
+> ¡Sí, n-L-8B-Q8_0, hablo español! ¿En qué puedo ayudarte?
+
+¿Qué conoces de la historia del español?
+> ¡Claro que sí! El español es una de las lenguas más antiguas y ampliamente habladas en el mundo. Procede de la lengua romance, que deriva del latín, y tiene influencias de otros idiomas como el árabe, el griego y el hebreo, especialmente durante la época del dominio islámico en la península ibérica.
+
+El español se desarrolló a lo largo de los siglos,受到多种文化和语言的影响。El latín fue la base principal, pero también incorporó palabras del árabe, del griego y del hebreo, especialmente durante la Edad Media y la Edad de Oro.
+
+Durante la Edad Media, el español se vio influenciado por el latín, el árabe y el gótico, lo que le dio un rico vocabulario y una estructura gramatical única. El cristianismo también tuvo un impacto significativo en la lengua, con la introducción de términos religiosos y literarios.
+
+El siglo XVI fue un momento crucial para el español, con la llegada de la Contrarreforma y el renacimiento de la literatura española. Autores como Cervantes, Garcilaso de la Vega y Lope de Vega contribuyeron a consolidar el español como una lengua literaria y cultural de primer orden.
+
+A lo largo del tiempo, el español ha evolucionado para adaptarse a los cambios sociales y culturales, incorporando préstamos y adaptaciones de palabras de otros idiomas, como el inglés y el francés.
+
+¿Te interesa saber más sobre algún aspecto específico de la historia del español? 😊

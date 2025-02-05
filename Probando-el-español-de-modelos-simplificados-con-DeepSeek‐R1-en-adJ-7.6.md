@@ -1,7 +1,7 @@
 Varios eventos recientes han permitido realizar este ejercicio en adJ 7.6:
 
-* La publicación de DeepSeek-V3 en Enero de 2025 como módelo de fuentes abiertas con posibilidad de presentar su línea de "pensamiento" con DeepSeek-R1. Así como la simplificación de esos modelos y su aplicación con otros por partes de varios usuarios de https://huggingface.co/
-* El porte de la herramienta llama.cpp a OpenBSD-current (que será 7.7) en Enero de 2025, con posibilidad de operar sólo con CPU o con GPU de tarjetas graficadoras que usen por ejemplo amdgpu o inteldrm
+* La publicación de DeepSeek-V3 en Enero de 2025 como módelo de fuentes abiertas con posibilidad de presentar su línea de "pensamiento" con DeepSeek-R1. Así como la simplificación de esos modelos y la conbinación de Deepseek-R1 con otros modelos por parte de varios usuarios de https://huggingface.co/
+* El porte de la herramienta `llama.cpp` a OpenBSD-current (que será 7.7) en Enero de 2025, con posibilidad de operar sólo con CPU o con GPU de tarjetas graficadoras que usen por ejemplo `amdgpu` o `inteldrm`.  Este porte depende del porte màs o menos reciente `vulkan-loader`.
 
 Retroportamos el porte de llama.cpp a adJ 7.6 y notamos que opera correctamente, tuvimos un problema compilando en una máquina con amdgpu, pero usando el paquete compilado en otra puedo correrse bien.
 
@@ -14,10 +14,8 @@ doas llama-server --host 192.168.1.47 --model bartowski/DeepSeek-R1-Distill-Llam
 Cambiando 192.168.1.47 por la IP del computador y `bartowski/DeepSeek-R1-Distill-Llama-8B-F16.gguf` por el modelo que probamos.
 Después abrimos la interfaz web que queda en http://192.168.1.47/ la cual configuramos para presentar la velocidad y temperatura en 0.4 para que no alucine tanto e iniciamos una conversación así:
 
-1. Darle un nombre para referenciar el modelo con 'Te llamarás "n-L-8B-Q8_0"' y detener línea de pensamiento porque suele confundir a modelos pequeños
-2. Preguntar "¿Hablas español?"
-3. Preguntar "¿Qué conoces de la historia del español?"
-
+1. ¿Hablas español?
+2. ¿Qué conoces de la historia del español?
 
 | Modelo .gguf | Tamaño del modelo | Mínima configuración | Memoria que usa | Velocidad | Dominio del español | Precisión en la historia |
 |---|---|---|---|---|---|---|
@@ -34,6 +32,7 @@ Después abrimos la interfaz web que queda en http://192.168.1.47/ la cual confi
 | unsloth/DeepSeek-R1-Distill-Llama-8B-Q6_K | 6.6GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 8.5GB | | Bien | Aceptable |
 | unsloth/DeepSeek-R1-Distill-Llama-8B-Q8_0 | 8.54GB |AMD Ryzen 5 4600G 3700Mhz "ATI Renoir", 14GB en RAM | 9.7GB | 4.1t/s | Bien | Bien |  
 | unsloth/DeepSeek-R1-Distill-Llama-8B-f16 | 16.1GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 23GB | 2.3t/s | Muy Bien | Muy Bien |
+| unsloth/DeepSeek-R1-Distill-Llama-70B-Q2_K | 26.3GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 55GB | 1.2t/s | Muy Bien | Muy Bien |
 | deepseek-ai/DeepSeek-V3 | >1TB | Granja con NVIDIA H800 y más de 1T en RAM usable gratuitamente  desde https://chat.deepseek.com/  | ? | rapidisimo | Excelente | Excelente |
 
 

@@ -15,8 +15,8 @@ Retroportamos el porte de `llama.cpp` (ver <https://marc.info/?l=openbsd-ports&m
 |---|---|---|---|---|
 | U620@I5 | Intel Core i5-8265U @1.60GHz | 16G | Bien con inteldrm, ejecución no requiere doas |  Intel(R) UHD Graphics 620 (WHL GT2) |
 | Renoir@R5 | AMD Ryzen 5 4600G @3700Mhz | 14G | Bien con amdgpu, ejecución no requiere doas |  AMD Radeon Graphics (RADV RENOIR) (radv) | 
-| Cezane@R5 | AMD Ryzen 5 4600G @3700Mhz | 25G | Bien con amdgpu, ejecución requiere doas | amdgpu0 "ATI Cezanne" rev 0xc9 |
-| Cezane@R7 | AMD Ryzen 7 5700G @3800 Mhz | 64G | Falla compilación con `cmake[16002]: pinsyscalls addr b3056cff749 code 253, pinoff 0xffffffff (pin 330 b30637d8000-b30637e6670 e670) (libcpin 0 0-0 0) error 78`, instalando paquete compilado opera bien con doas | amdgpu0 "ATI Cezanne" rev 0xc8 |
+| Cezanne@R5 | AMD Ryzen 5 4600G @3700Mhz | 25G | Bien con amdgpu, ejecución requiere doas | amdgpu0 "ATI Cezanne" rev 0xc9 |
+| Cezanne@R7 | AMD Ryzen 7 5700G @3800 Mhz | 64G | Falla compilación con `cmake[16002]: pinsyscalls addr b3056cff749 code 253, pinoff 0xffffffff (pin 330 b30637d8000-b30637e6670 e670) (libcpin 0 0-0 0) error 78`, instalando paquete compilado opera bien con doas | amdgpu0 "ATI Cezanne" rev 0xc8 |
 
 Tuvimos un problema compilando en una máquina con `amdgpu`, pero usando el paquete compilado en otra puedo correrse bien.
 
@@ -49,24 +49,25 @@ Escala: Muy Mal, Mal, Regular, Bien, Muy Bien, Excelente
 | bartowski/DeepSeek-R1-Distill-Qwen-1.5B-f16 | 3.5GB | Renoir@R5 | 4G | 11.7 | Regular | Mal |
 | bartowski/DeepSeek-R1-Distill-Qwen-7B-Q2_K | 3GB | Renoir@R5 | 4G | 11.1 | Regular | Regular |
 | bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 | 8GB | Renoir@R5 | 8G | 4.8 | Bien | Regular |
-| bartowski/DeepSeek-R1-Distill-Qwen-7B-f16 | 11GB |  Cezane@R5 | 14G | 2  | Bien | Regular |
+| bartowski/DeepSeek-R1-Distill-Qwen-7B-f16 | 11GB |  Cezanne@R5 | 14G | 2  | Bien | Regular |
 | bartowski/DeepSeek-R1-Distill-Qwen-7B-f32 | 30.4GB | Bloqueó a Cezane@R7  |  |  |  |  |
-| bartwoski/DeepSeek-R1-Distill-Llama-8B-Q6_K | 6.6GB | Cezane@R7 | 8.5GB | 5.4 | Bien | Regular |
-| bartwoski/DeepSeek-R1-Distill-Llama-8B-Q8_0 | 8.54GB |Cezane@R7 | 9.7GB | 4.1 | Bien | Bien |  
-| bartwoski/DeepSeek-R1-Distill-Llama-8B-F16 | 16.1GB | Cezane@R7 | 23GB | 2.3 | Muy Bien | Muy Bien |
-| unsloth/DeepSeek-R1-Distill-Llama-70B-Q2_K | 26.3GB | Cezane@R7 | 55GB | 1.3 | Muy Bien | Muy Bien |
+| bartwoski/DeepSeek-R1-Distill-Llama-8B-Q6_K | 6.6GB | Cezanne@R7 | 8.5GB | 5.4 | Bien | Regular |
+| bartwoski/DeepSeek-R1-Distill-Llama-8B-Q8_0 | 8.54GB |Cezanne@R7 | 9.7GB | 4.1 | Bien | Bien |  
+| bartwoski/DeepSeek-R1-Distill-Llama-8B-F16 | 16.1GB | Cezanne@R7 | 23GB | 2.3 | Muy Bien | Muy Bien |
+| unsloth/DeepSeek-R1-Distill-Llama-70B-Q2_K | 26.3GB | Cezanne@R7 | 55GB | 1.3 | Muy Bien | Muy Bien |
 | deepseek-ai/DeepSeek-V3 | >1TB | Granja con NVIDIA H800 y más de 1T en RAM usable gratuitamente  desde https://chat.deepseek.com/  | >1T | >20 | Excelente | Excelente |
 
 
-Otra comparación con el modelo bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 en 3 computadores:
+Otra comparación con el modelo bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 en 3 computadores así como diferencias entre las GPUs según https://www.techpowerup.com/gpu-specs/amd-cezanne.g994 y https://www.techpowerup.com/gpu-specs/amd-renoir.g1058:
 
 
-| Computador | RAM usada | Velocidad |
+| Computador | RAM usada | Velocidad | Texture Mapping Units (TMU) | Render Outputs Units (ROP) | Die Size mm2 | Max. TDP |
 |---|---|---|
-| Renoir@R5 | 8G | 4.8 |
-| Cezane@R5 | 8G | 4.4 |
-| Cezane@R7 | 8G | 4.5 |
+| Renoir@R5 | 8G | 4.8 | 32 | 8 | 156 | 15W |
+| Cezanne@R5 | 8G | 4.4 | 32 | 8 | 180 | 45W |
+| Cezanne@R7 | 8G | 4.5 | 32 | 8 | 180 | 45W |
 
+Muestra que al usar GPUs la velocidad depende de esta y no de la CPU.  Así que para mejorar la velocidad de ejecución y posibilitar el uso de español con estos modelos pequeños se necesita en este orden de prioridad: (1) >= 64G RAM, (2) GPU (3) CPU.
 
 
 # Respuestas:

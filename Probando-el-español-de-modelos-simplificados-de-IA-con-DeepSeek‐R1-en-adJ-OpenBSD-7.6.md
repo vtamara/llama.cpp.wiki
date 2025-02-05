@@ -2,7 +2,7 @@
 
 Se están implementado cada vez más sistemas de inteligencia artificial con información pública y privada. Para mantener confidencialidad de información privada consideramos necesario que los modelos de IA operen localmente en hardware controlado por quienes protegen la información con altos estándares de seguridad incluyendo el sistema operativo.
 
-Aunque en 2024 parecía impensable correr o entrenar esos modelos modernos sobre OpenBSD y adJ, varios eventos muy recientes han permitido realizar este tipo de experimentos en adJ 7.6 que es técnicamente fuerte en seguridad (heredada de OpenBSD) y en localización a español:
+Aunque en 2024 parecía impensable correr o entrenar esos modelos modernos sobre OpenBSD/adJ, varios eventos muy recientes han permitido realizar este tipo de experimentos en adJ 7.6 que es técnicamente fuerte en seguridad (heredada de OpenBSD) y en localización a español:
 
 * La publicación de DeepSeek-V3 en Enero de 2025 como modelo gigante de fuentes abiertas (con licencia MIT) que vence en varias métricas a los mejores y más costosos modelos comerciales, así como su novedosa posibilidad de presentar el "proceso de pensamiento" con DeepSeek-R1. Aunado a la simplificación de esos modelos y la combinación de Deepseek-R1 con otros modelos "pequeños" por parte de varios usuarios de https://huggingface.co/
 * Los desarrollos recientes de la herramienta multi-plataforma `llama.cpp` y su porte a OpenBSD-current (que será 7.7) en Enero de 2025. Esta herramienta permite operar con CPUs o con GPUs de tarjetas graficadoras que usen los controladores `amdgpu` o `inteldrm`  mediante el  porte `vulkan-loader` (que había sido poco usado desde que su introducción como se reportó en https://www.phoronix.com/news/OpenBSD-Vulkan-Support).
@@ -34,24 +34,26 @@ Después abrimos la interfaz web que queda en http://192.168.1.47:8080, la confi
 2. ¿Qué conoces de la historia del español?
 
 
-# 3. Resutados
+# 3. Resultados
 
-| Modelo .gguf | Tamaño del modelo | Mínima configuración | Memoria que usa | Velocidad | Dominio del español | Precisión en la historia |
+Escala: Muy Mal, Mal, Regular, Bien, Muy Bien, Excelente
+
+| Modelo .gguf | Tamaño del modelo | Mínima configuración | Memoria que usa | Velocidad (t/s) | Dominio del español | Precisión en la historia |
 |---|---|---|---|---|---|---|
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K | 752MB | I620 | | | Mal | Muy mal |
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K_L | 807MB | I620 | | | Mal | Muy mal |
-| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | I620 | | | Pobre | Muy mal |
-| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | I620 | | | Pobre | Muy mal |
-| bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M | 1.1GB | I620@I5 |  | | Pobre | Mal |
-| bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q5_K_M | 1.3GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Aceptable | Mal |
-| bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q8_0 | 1.9GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Aceptable | Pobre |
-| bartowski/DeepSeek-R1-Distill-Qwen-7B-Q2_K | 3GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Aceptable | Pobre |
-| bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 | 8GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Aceptable | Aceptable |
+| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | I620 | | | Regular | Muy mal |
+| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | I620 | | | Regular | Muy mal |
+| bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M | 1.1GB | I620@I5 | 1.5G | 17 | Regular | Mal |
+| bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q5_K_M | 1.3GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Regular | Mal |
+| bartowski/DeepSeek-R1-Distill-Qwen-1.5B-Q8_0 | 1.9GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Regular | Regular |
+| bartowski/DeepSeek-R1-Distill-Qwen-7B-Q2_K | 3GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Regular | Regular |
+| bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 | 8GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Regular | Regular |
 | bartowski/DeepSeek-R1-Distill-Qwen-7B-f32 | 30.4GB | Bloqueó al anterior | |  |  |  |
 | unsloth/DeepSeek-R1-Distill-Llama-8B-Q6_K | 6.6GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 8.5GB | | Bien | Aceptable |
 | unsloth/DeepSeek-R1-Distill-Llama-8B-Q8_0 | 8.54GB |AMD Ryzen 5 4600G 3700Mhz "ATI Renoir", 14GB en RAM | 9.7GB | 4.1t/s | Bien | Bien |  
-| unsloth/DeepSeek-R1-Distill-Llama-8B-f16 | 16.1GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 23GB | 2.3t/s | Muy Bien | Muy Bien |
-| unsloth/DeepSeek-R1-Distill-Llama-70B-Q2_K | 26.3GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 55GB | 1.3t/s | Muy Bien | Muy Bien |
+| unsloth/DeepSeek-R1-Distill-Llama-8B-f16 | 16.1GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 23GB | 2.3 | Muy Bien | Muy Bien |
+| unsloth/DeepSeek-R1-Distill-Llama-70B-Q2_K | 26.3GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | 55GB | 1.3 | Muy Bien | Muy Bien |
 | deepseek-ai/DeepSeek-V3 | >1TB | Granja con NVIDIA H800 y más de 1T en RAM usable gratuitamente  desde https://chat.deepseek.com/  | ? | rapidisimo | Excelente | Excelente |
 
 

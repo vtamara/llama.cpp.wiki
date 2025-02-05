@@ -13,10 +13,11 @@ Retroportamos el porte de `llama.cpp` (ver <https://marc.info/?l=openbsd-ports&m
 
 | Designación | CPU | RAM | GPU | Controlador GPU | Compilación |
 |---|---|---|---|---|---|
-| I620@I5 | Intel Core i5-8265U 1.60GHz | 16G | Intel UHD Graphics 620 | inteldrm  msi, COFFEELAKE, gen 9 | Bien |
-| Renoir@R5 | AMD Ryzen 5 4600G 3700Mhz | 14G | ATI Renoir | amdgpu RENOIR GC 9.3.0 7 CU rev 0x00  | 
-| Cezane@R5 | AMD Ryzen 5 4600G 3700Mhz | 25G | ATI Renoir | amdgpu  |
-| Cezane@R7 | AMD Ryzen 7 5700G 3800 Mhz | 64G | ATI Cezanne | amdgpu GREEN_SARDINE GC 9.3.0 8 CU rev 0x00 |
+| I620@I5 | Intel Core i5-5257U @2.70GHz | 8G | Intel Iris 6100 | inteldrm msi, BROADWELL, gen 8 | Bien, ejecución requiere doas |
+| I620@I5 | Intel Core i5-8265U @1.60GHz | 16G | Intel UHD Graphics 620 | inteldrm  msi, COFFEELAKE, gen 9 | Bien |
+| Renoir@R5 | AMD Ryzen 5 4600G @3700Mhz | 14G | ATI Renoir | amdgpu RENOIR GC 9.3.0 7 CU rev 0x00  | 
+| Cezane@R5 | AMD Ryzen 5 4600G @3700Mhz | 25G | ATI Renoir | amdgpu  |
+| Cezane@R7 | AMD Ryzen 7 5700G @3800 Mhz | 64G | ATI Cezanne | amdgpu GREEN_SARDINE GC 9.3.0 8 CU rev 0x00 |
 
 Tuvimos un problema compilando en una máquina con `amdgpu`, pero usando el paquete compilado en otra puedo correrse bien.
 

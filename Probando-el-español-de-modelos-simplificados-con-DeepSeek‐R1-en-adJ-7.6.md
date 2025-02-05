@@ -47,9 +47,9 @@ Después abrimos la interfaz web que queda en http://192.168.1.47/ la cual confi
 ¿Qué conoces de la historia del español?
 > ¡Claro que sí! La historia del español es fascinante y llena de transformaciones. Aquí tienes un resumen conciso y estructurado:
 
-  ---
+>  ---
 
-  ### Orígenes: Del latín al castellano medieval
+>  ### Orígenes: Del latín al castellano medieval
   1. Raíces latinas: El español es una lengua romance, derivada del latín vulgar (hablado por soldados y colonos romanos) tras la conquista 
   de la Península Ibérica por Roma (siglo III a.C. – V d.C.).  
   2. Influencias prerromanas: Palabras de lenguas como el ibérico, céltico o vasco (ej: *perro*, *izquierda*).  
@@ -58,32 +58,32 @@ Después abrimos la interfaz web que queda en http://192.168.1.47/ la cual confi
 
   ---
 
-### Nacimiento del castellano
+> ### Nacimiento del castellano
 1. Reconquista y variedades: En el norte, el latín evolucionó a dialectos como el castellano, leonés o aragonés. El castellano se impuso como lengua de poder desde el Reino de Castilla.  
 2. Primeros textos:  
    - Glosas Emilianenses (siglo X-XI): Anotaciones en romance junto a un texto en latín (consideradas el "primer balbuceo" del español).  
    - Cantar de Mio Cid (siglo XII): Primera gran obra épica en castellano medieval.  
 
----
+> ---
 
-### Unificación y expansión
+> ### Unificación y expansión
 1. Alfonso X "el Sabio" (siglo XIII): Estándarizó el castellano para usarlo en documentos oficiales, ciencia y literatura.  
 2. 1492, un año clave:  
    - Gramática de Nebrija: Primera gramática de una lengua europea moderna, escrita por Antonio de Nebrija.  
    - Llegada a América: El español se mezcló con lenguas indígenas (náhuatl, quechua, taíno), dando palabras como *chocolate*, *tomate* o *huracán*.  
 
----
+> ---
 
-### Del Siglo de Oro al español global
+> ### Del Siglo de Oro al español global
 1. Siglo de Oro (XVI-XVII): Autores como Cervantes, Lope de Vega o Quevedo consolidaron el español como lengua literaria.  
 2. Influencias posteriores: Préstamos del francés (*hotel*), italiano (*soneto*) e inglés moderno (*software*).  
 3. Hoy:  
    - Más de 500 millones de hablantes: Segunda lengua materna más hablada del mundo.  
    - Variantes dialectales: Español de España, México, Argentina, Caribe, etc., con diferencias en pronunciación, vocabulario y gramática.  
 
----
+> ---
 
-¿Te interesa algún periodo o aspecto en particular? 😊🌍
+> ¿Te interesa algún periodo o aspecto en particular? 😊🌍
 
 ## unsloth/DeepSeek-R1-Distill-Llama-8B-Q8_0  con temperatura 0
 

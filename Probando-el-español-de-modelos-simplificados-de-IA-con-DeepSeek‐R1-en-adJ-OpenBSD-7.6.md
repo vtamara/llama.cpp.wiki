@@ -14,7 +14,6 @@ Retroportamos el porte de `llama.cpp` (ver <https://marc.info/?l=openbsd-ports&m
 | Designación | CPU | RAM |  Compilación y ejecución de llama-cli | GPU según dmesg |
 |---|---|---|---|---|
 | U620@I5 | Intel Core i5-8265U @1.60GHz | 16G | Bien con amdgpu, ejecución no requiere doas |  Intel(R) UHD Graphics 620 (WHL GT2) |
-| I6100@I5 | Intel Core i5-5257U @2.70GHz | 8G | Bien sin amdgpu, ejecución requiere doas | Intel(R) Iris(R) Graphics 6100 (BDW GT3) | 
 | Renoir@R5 | AMD Ryzen 5 4600G @3700Mhz | 14G | Bien con amdgpu, ejecución no requiere doas |  AMD Radeon Graphics (RADV RENOIR) (radv) | 
 | Cezane@R5 | AMD Ryzen 5 4600G @3700Mhz | 25G | Bien con amdgpu, ejecución requiere doas | amdgpu0 "ATI Cezanne" rev 0xc9 |
 | Cezane@R7 | AMD Ryzen 7 5700G @3800 Mhz | 64G | Falla compilación con `cmake[16002]: pinsyscalls addr b3056cff749 code 253, pinoff 0xffffffff (pin 330 b30637d8000-b30637e6670 e670) (libcpin 0 0-0 0) error 78`, instalando paquete compilado opera bien con doas | amdgpu0 "ATI Cezanne" rev 0xc8 |

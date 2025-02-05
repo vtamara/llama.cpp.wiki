@@ -63,9 +63,10 @@ Otra comparación con el modelo bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 en 3 
 
 | Computador | RAM usada | Velocidad |
 |---|---|---|
-| Renoir@R5 | 8G |  |
-| Cezane@R5 | 8G |  |
+| Renoir@R5 | 8G | 4.8 |
+| Cezane@R5 | 8G | 4.4 |
 | Cezane@R7 | 8G | 4.5 |
+
 
 
 # Respuestas:

@@ -39,15 +39,15 @@ Después abrimos la interfaz web que queda en http://192.168.1.47:8080, la confi
 
 Escala: Muy Mal, Mal, Regular, Bien, Muy Bien, Excelente
 
-| Modelo .gguf | Tamaño del modelo | Mínima configuración | Memoria que usa | Velocidad (t/s) | Dominio del español | Precisión en la historia |
+| Modelo .gguf | Tamaño del modelo | Mínima configuración | RAM usada | Velocidad (t/s) | Dominio del español | Precisión en la historia |
 |---|---|---|---|---|---|---|
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K | 752MB | I620@I5 | 1.4G | 20 | Muy mal | Muy mal |
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q2_K_L | 807MB | I620@I5 | 2.5G | 19 | Mal | Muy mal |
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q3_K_M | 924MB | I620@I5 | 3G | 19 | Mal | Muy mal |
 | unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M | 1.1GB | I620@I5 | 4G | 20 | Regular | Mal |
-| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q5_K_M | 1.3GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Regular | Mal |
-| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q8_0 | 1.9GB | AMD Ryzen 7 5700G with Radeon Graphics "ATI Cezanne", 64GB en RAM | | | Regular | Regular |
-| bartowski/DeepSeek-R1-Distill-Qwen-1.5B-f16 | 3.5GB | Renoir@R5 | 4G | 11.7 | Regular | Regular |
+| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q5_K_M | 1.3GB | Renoir@R5 | 1.3G | 25.9 | Regular | Mal |
+| unsloth/DeepSeek-R1-Distill-Qwen-1.5B-Q8_0 | 1.9GB | Renoir@R5 | 2G | 20.7 | Regular | Mal |
+| bartowski/DeepSeek-R1-Distill-Qwen-1.5B-f16 | 3.5GB | Renoir@R5 | 4G | 11.7 | Regular | Mal |
 | bartowski/DeepSeek-R1-Distill-Qwen-7B-Q2_K | 3GB | Renoir@R5 | 4G | 11.1 | Regular | Regular |
 | bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 | 8GB | Renoir@R5 | 8G | 4.8 | Bien | Regular |
 | bartowski/DeepSeek-R1-Distill-Qwen-7B-f16 | 11GB |  Cezane@R5 | 14G | 2  | Bien | Regular |

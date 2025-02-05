@@ -67,7 +67,7 @@ Otra comparación con el modelo bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 en 3 
 | Cezanne@R5 | 8G | 4.4 | 32 | 8 | 180 | 45W |
 | Cezanne@R7 | 8G | 4.5 | 32 | 8 | 180 | 45W |
 
-Muestra que al usar GPUs la velocidad depende de esta y no de la CPU.  Así que para mejorar la velocidad de ejecución y posibilitar el uso de español con estos modelos pequeños se necesita en este orden de prioridad: (1) >= 64G RAM, (2) GPU (3) CPU.
+Muestra que al usar GPUs la velocidad depende de esta y no de la CPU.  Así que para mejorar la velocidad de ejecución y posibilitar el uso de español con estos modelos pequeños se necesita en este orden de prioridad: (1) >= 64G RAM, (2) GPU mejor que las usadas (3) CPU Ryzen 5 basta.
 
 
 # Respuestas:

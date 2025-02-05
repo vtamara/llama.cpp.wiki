@@ -1,6 +1,6 @@
 # 1. Introducción
 
-Se están implementado cada vez más sistemas de inteligencia artificial con información pública y privada. Para mantener confidencialidad de información privada consideramos necesario que los modelos de IA operen localmente en hardware controlado por quienes protegen la información con altos controles de seguridad.
+Se están implementado cada vez más sistemas de inteligencia artificial con información pública y privada. Para mantener confidencialidad de información privada consideramos necesario que los modelos de IA operen localmente en hardware controlado por quienes protegen la información con altos estándares de seguridad incluyendo el sistema operativo.
 
 Aunque en 2024 parecía impensable correr o entrenar esos modelos modernos sobre OpenBSD y adJ, varios eventos muy recientes han permitido realizar este tipo de experimentos en adJ 7.6 que es técnicamente fuerte en seguridad (heredada de OpenBSD) y en localización a español:
 
@@ -12,7 +12,7 @@ Aunque en 2024 parecía impensable correr o entrenar esos modelos modernos sobre
 Retroportamos el porte de `llama.cpp` (ver <https://marc.info/?l=openbsd-ports&m=173851814111713&w=2>) a adJ 7.6 compilándolo con  vulkan (también pudimos compilarlo sin vulkan pero su desempeño con las CPUs que tuvimos a mano no permitió usar ni el  modelo más  pequeño). Lo probamos en diversos computadores:
 
 | Designación | CPU | RAM | GPU | Controlador GPU |
-|---|---|---|---|
+|---|---|---|---|---|
 | I620@I5 | Intel Core i5-8265U 1.60GHz | 16G | Intel UHD Graphics 620 | inteldrm  msi, COFFEELAKE, gen 9 |
 | Renoir@R5 | AMD Ryzen 5 4600G 3700Mhz | 14G | ATI Renoir | amdgpu RENOIR GC 9.3.0 7 CU rev 0x00  |
 | Cezane@R5 | AMD Ryzen 5 4600G 3700Mhz | 25G | ATI Renoir | amdgpu  |

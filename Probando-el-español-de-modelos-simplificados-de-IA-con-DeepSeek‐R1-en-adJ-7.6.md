@@ -9,7 +9,7 @@ Aunque en 2024 parecía impensable correr o entrenar esos modelos modernos sobre
 
 # 2. Pruebas realizadas
 
-Retroportamos el porte de `llama.cpp` (ver <https://marc.info/?l=openbsd-ports&m=173851814111713&w=2>) a adJ 7.6 compilándolo con  vulkan (también pudimos compilarlo sin vulkan pero su desempeño con las CPUs que tuvimos a mano no permitió usar ni el  modelo más  pequeño). Lo probamos en diversos computadores:
+Retroportamos el porte de `llama.cpp` (ver <https://marc.info/?l=openbsd-ports&m=173851814111713&w=2>) a adJ 7.6 compilándolo con  vulkan (también pudimos compilarlo sin vulkan pero su desempeño con las CPUs que tuvimos a mano no permitió usar ni el  modelo más  pequeño). Lo probamos en diversos computadores con GPU corriendo adJ 7.6:
 
 | Designación | CPU | RAM | GPU | Controlador GPU |
 |---|---|---|---|---|

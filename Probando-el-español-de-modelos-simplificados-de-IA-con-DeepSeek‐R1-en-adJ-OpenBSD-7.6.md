@@ -58,16 +58,6 @@ Escala: Muy Mal, Mal, Regular, Bien, Muy Bien, Excelente
 | deepseek-ai/DeepSeek-V3 | >1TB | Granja con NVIDIA H800 y más de 1T en RAM usable gratuitamente  desde https://chat.deepseek.com/  | >1T | >20 | Excelente | Excelente |
 
 
-A continuación presentamos otra comparación con el modelo bartowski/DeepSeek-R1-Distill-Qwen-7B-Q8_0 en 3 computadores así como diferencias entre sus GPUs según https://www.techpowerup.com/gpu-specs/amd-cezanne.g994 y https://www.techpowerup.com/gpu-specs/amd-renoir.g1058:
-
-
-| Computador | RAM usada | Velocidad | Texture Mapping Units (TMU) | Render Outputs Units (ROP) | Die Size mm2 | Max. TDP |
-|---|---|---|---|---|---|---|
-| Renoir@R5 | 8G | 4.8 | 32 | 8 | 156 | 15W |
-| Cezanne@R5 | 8G | 4.4 | 32 | 8 | 180 | 45W |
-| Cezanne@R7 | 8G | 4.5 | 32 | 8 | 180 | 45W |
-
-Muestra que al usar GPUs la velocidad depende de esta y no de la CPU.  Así que para mejorar la velocidad de ejecución y posibilitar el uso de español con estos modelos pequeños se necesita en este orden de prioridad: (1) >= 64G RAM, (2) GPU mejor que las usadas (3) CPU >= Ryzen 5
 
 
 # Respuestas:

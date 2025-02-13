@@ -1,10 +1,10 @@
 # 1. Introducción
 
-Se están implementado cada vez más sistemas de inteligencia artificial con información pública y privada. Para mantener la confidencialidad de la información privada consideramos necesario que los modelos de IA completen su entrenamiento no operen en las nubes típicas de Estados Unidos, China o Europa sino que operen localmente en hardware propio controlado por quienes protegen la información con altos estándares de seguridad incluyendo el sistema operativo.
+Se están implementado cada vez más sistemas de inteligencia artificial con información pública y privada. Para mantener la confidencialidad de la información privada consideramos necesario que los modelos de IA completen su entrenamiento y operen en nubes privadas en hardware propio controlador por quienes protegen la información con altos estándares de seguridad incluyendo el sistema operativo.
 
-Aunque en 2024 parecía impensable correr o entrenar esos modelos modernos sobre OpenBSD/adJ, varios eventos muy recientes han permitido realizar este tipo de experimentos en adJ 7.6 que es técnicamente fuerte en seguridad (heredada de OpenBSD) y en localización a español:
+Aunque en 2024 parecía impensable correr o entrenar esos modelos modernos sobre OpenBSD/adJ, gracias a Dios, varios eventos muy recientes han permitido realizar este tipo de experimentos en adJ 7.6 que es técnicamente fuerte en seguridad (heredada de OpenBSD) y en localización a español:
 
-* La publicación de DeepSeek-V3 en Enero de 2025 como modelo gigante (650 billones de parametros) de China y de fuentes abiertas (con licencia MIT) que vence en varias métricas a los mejores y más costosos modelos comerciales, así como su novedosa posibilidad de presentar el "proceso de pensamiento" con DeepSeek-R1. Aunado a esto varios usuarios de https://huggingface.co/ han simplificado esos modelos y han combinado Deepseek-R1 con otros modelos "pequeños" (70 billones de parametros o menos).
+* La publicación de DeepSeek-V3 en Enero de 2025 como modelo gigante (650 billones de parametros) de China y de fuentes abiertas (con licencia MIT) que vence en varias métricas a los mejores y más costosos modelos comerciales, así como su novedosa posibilidad de presentar el "proceso de pensamiento" con DeepSeek-R1. Aunado a esto varios usuarios de <https://huggingface.co/> han simplificado esos modelos y han combinado Deepseek-R1 con otros modelos "pequeños" (70 billones de parametros o menos).
 * Los desarrollos recientes de la herramienta multi-plataforma `llama.cpp` y su porte a OpenBSD-current en Enero de 2025. Esta herramienta permite operar con CPUs o con GPUs de tarjetas graficadoras mediante el  porte `vulkan-loader` (que había sido poco usado desde su introducción como se reportó en https://www.phoronix.com/news/OpenBSD-Vulkan-Support).
 
 # 2. Pruebas realizadas
@@ -28,7 +28,7 @@ doas llama-server --host 192.168.1.47 --model bartowski/DeepSeek-R1-Distill-Llam
 
 Cambiando 192.168.1.47 por la IP del computador y `bartowski/DeepSeek-R1-Distill-Llama-8B-F16.gguf` por el modelo a probar.
 
-Después abrimos la interfaz web que queda en http://192.168.1.47:8080, la configuramos para presentar la velocidad y temperatura 0 (para prevenir alucinaciones) y realizamos 2 preguntas:
+Después abrimos la interfaz web que queda en http://192.168.1.47:8080, la configuramos para presentar la velocidad y temperatura (0 para prevenir alucinaciones) y realizamos 2 preguntas:
 
 1. ¿Hablas español?
 2. ¿Qué conoces de la historia del español?
@@ -56,8 +56,6 @@ Escala: Muy Mal, Mal, Regular, Bien, Muy Bien, Excelente
 | bartwoski/DeepSeek-R1-Distill-Llama-8B-F16 | 16.1GB | Cezanne@R7 | 23GB | 2.3 | Muy Bien | Muy Bien |
 | unsloth/DeepSeek-R1-Distill-Llama-70B-Q2_K | 26.3GB | Cezanne@R7 | 55GB | 1.3 | Muy Bien | Muy Bien |
 | deepseek-ai/DeepSeek-V3 | >1TB | Granja con NVIDIA H800 y más de 1T en RAM usable gratuitamente  desde https://chat.deepseek.com/  | >1T | >20 | Excelente | Excelente |
-
-
 
 
 # Respuestas:
